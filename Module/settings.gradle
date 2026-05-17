@@ -1,0 +1,16 @@
+pluginManagement {
+    repositories {
+        gradlePluginPortal()
+    }
+}
+
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+//将上级目录下的Lib作为复合构建一起构建
+includeBuild("../Lib") {
+    dependencySubstitution {//依赖解析重定义，将com.example:lib解析到Lib的rootProject
+        substitute module('com.example:lib') using project(':')
+    }
+}
