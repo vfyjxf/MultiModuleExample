@@ -1,0 +1,4 @@
+[submodule "Lib"]
+	path = Lib
+	url = https://github.com/vfyjxf/MultiModuleExample.git
+	branch = lib-branch
